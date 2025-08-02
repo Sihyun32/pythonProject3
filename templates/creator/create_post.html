@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>리뷰어 모집글 작성</title>
+</head>
+<body>
+  <h2>리뷰어 모집글 작성</h2>
+  <form method="POST">
+    <label for="title">영상 제목:</label><br>
+    <input type="text" name="title" id="title" required><br><br>
+
+    <label for="description">영상 설명:</label><br>
+    <textarea name="description" id="description" rows="6" cols="60" required></textarea><br><br>
+
+    <label for="video_link">영상 다운로드 링크(URL):</label><br>
+    <input type="url" name="video_link" id="video_link" required><br><br>
+
+    <button type="submit">등록하기</button>
+  </form>
+</body>
+</html>

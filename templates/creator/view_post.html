@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>리뷰어 모집글 상세</title>
+</head>
+<body>
+  <h2>{{ post.title }}</h2>
+  <p>{{ post.description }}</p>
+  <p>작성일: {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+  <p>모집 상태: <strong>{{ '모집 중' if post.is_recruiting else '모집 완료' }}</strong></p>
+
+  {% if is_owner %}
+    <p>📥 <a href="{{ post.video_link }}" target="_blank">영상 다운로드 링크</a></p>
+
+    <form method="POST" action="{{ url_for('creator.toggle_recruitment', post_id=post.id) }}">
+      {% if post.is_recruiting %}
+        <button type="submit">리뷰어 모집 완료하기</button>
+      {% else %}
+        <button type="submit">모집 다시 시작하기</button>
+      {% endif %}
+    </form>
+
+    <br>
+    <a href="{{ url_for('creator.edit_post', post_id=post.id) }}">✏️ 글 수정하기</a>
+
+    <form method="POST" action="{{ url_for('creator.delete_post', post_id=post.id) }}" onsubmit="return confirm('정말 삭제하시겠습니까?');">
+      <button type="submit" style="color: red;">🗑️ 글 삭제하기</button>
+    </form>
+  {% endif %}
+
+  <br><br>
+  <a href="{{ url_for('creator.dashboard') }}">← 대시보드로 돌아가기</a>
+</body>
+</html>

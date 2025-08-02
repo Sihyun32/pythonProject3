@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>등록 완료</title>
+</head>
+<body>
+  <h2>등록이 완료되었습니다! 🎉</h2>
+
+  <p>리뷰어 모집글이 성공적으로 등록되었습니다.</p>
+
+  <a href="{{ url_for('creator.view_post', post_id=post_id) }}">
+    <button>등록한 글 확인하기</button>
+  </a>
+</body>
+</html>

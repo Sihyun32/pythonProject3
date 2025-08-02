@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ post.title }}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #f4f6f9;
+      padding: 60px 20px;
+      color: #333;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #00C8B1;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary {
+      background-color: #00C8B1;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #00b39e;
+    }
+
+    .btn-secondary {
+      background-color: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background-color: #d0d0d0;
+    }
+
+    .info-box {
+      background-color: #eefaf9;
+      padding: 16px;
+      border-left: 4px solid #00C8B1;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .link {
+      display: inline-block;
+      margin-top: 8px;
+      color: #00C8B1;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>{{ post.title }}</h2>
+  <p>{{ post.description }}</p>
+
+  {% if not has_accepted %}
+    <form method="POST" action="{{ url_for('reviewer.accept_post', post_id=post.id) }}">
+      <button type="submit" class="btn btn-primary">리뷰하기</button>
+    </form>
+  {% else %}
+    <div class="info-box">
+      <p><strong>✔ 리뷰를 신청한 상태입니다.</strong></p>
+      <p>
+        <a href="{{ post.video_link }}" class="link" download>🎬 영상 다운로드 링크</a>
+      </p>
+    </div>
+    <a href="{{ url_for('reviewer.analyze', post_id=post.id) }}" class="btn btn-primary">영상 분석하러 가기</a>
+  {% endif %}
+
+  <br><br>
+  <a href="{{ url_for('reviewer.dashboard') }}" class="btn btn-secondary">← 대시보드로 돌아가기</a>
+</body>
+</html>

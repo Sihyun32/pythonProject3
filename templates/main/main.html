@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Shortory - 시청자 반응 기반 숏폼 생성기</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #ffffff;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background-color: #fff;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand {
+      font-size: 28px;
+      font-weight: bold;
+      color: #00C8B1;
+    }
+    nav { display: flex; align-items: center; }
+
+    .cta-btn {
+      padding: 20px 30px;
+      background-color: #00C8B1;
+      color: #fff;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background-color 0.3s;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      height: 100px;
+    }
+    .cta-btn:hover {
+      background-color: #00b39e;
+    }
+    .cta-btn .main-label {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .cta-btn .sub-label {
+      font-size: 0.9rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .hero {
+      flex: 1;
+      text-align: center;
+      padding: 100px 20px;
+      background: url('hero-bg.jpg') center/cover no-repeat;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.8);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      z-index: 1;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      background-color: #f2f2f2;
+      color: #555;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .hero-title .highlight { color: #00C8B1; }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+    .center-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">Shortory</a>
+    <nav>
+      <!-- 상단 로그인 버튼 제거 -->
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">감정 & 댓글 기반 자동 편집</span>
+      <h1 class="hero-title">SNS를 성장시키고 싶은 <span class="highlight">크리에이터라면?</span></h1>
+      <p class="hero-desc">시청자의 감정과 댓글의 타임스탬프를 분석해 영상 속 하이라이트를 자동으로 추출하는 숏폼을 제작해보세요!</p>
+
+      <div class="center-buttons">
+        <a href="{{ url_for('auth.login') }}?role=creator" class="cta-btn">
+          <div class="main-label">크리에이터</div>
+          <div class="sub-label">로 시작하기</div>
+        </a>
+        <a href="{{ url_for('auth.login') }}?role=reviewer" class="cta-btn">
+          <div class="main-label">리뷰어</div>
+          <div class="sub-label">로 시작하기</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Shortory. All rights reserved.</footer>
+</body>
+</html>

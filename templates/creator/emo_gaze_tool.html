@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>크리에이터 대시보드</title>
+  <style>
+    .fixed-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #00C8B1;
+      color: white;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .logout-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      background-color: #f66;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- 로그아웃 버튼 -->
+  <a href="{{ url_for('auth.logout') }}" class="logout-btn">로그아웃</a>
+
+  <h2>내가 등록한 리뷰어 모집글</h2>
+
+  {% if posts %}
+    <ul>
+      {% for post in posts %}
+        <li>
+          <a href="{{ url_for('creator.view_post', post_id=post.id) }}">
+            {{ post.title }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>등록된 글이 없습니다.</p>
+  {% endif %}
+
+  <!-- 리뷰어 모집하기 버튼 -->
+  <a href="{{ url_for('creator.create_post') }}" class="fixed-btn">리뷰어 모집하기</a>
+</body>
+</html>

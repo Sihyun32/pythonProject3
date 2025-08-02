@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>댓글 기반 숏폼 결과</title>
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #f7f7f7;
+      padding: 40px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #333;
+    }
+    .short-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .short-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      width: 270px;
+      padding: 16px;
+      text-align: center;
+    }
+    video {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .timestamp {
+      margin-top: 10px;
+      font-weight: 500;
+      color: #666;
+    }
+    .download-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 18px;
+      background-color: #00C8B1;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .no-results {
+      margin-top: 40px;
+      font-size: 18px;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🎬 생성된 숏폼 결과</h2>
+
+    {% if videos_info %}
+    <div class="short-container">
+      {% for video in videos_info %}
+        {% if 'full_video' not in video.filename %}
+        <div class="short-card">
+          <video controls>
+            <source src="{{ url_for('static', filename='shorts_output/' + video.filename) }}" type="video/mp4">
+            브라우저가 video 태그를 지원하지 않습니다.
+          </video>
+          {% if video.timestamps|length == 2 %}
+            <div class="timestamp">⏱ {{ video.timestamps[0] }} ~ {{ video.timestamps[1] }}</div>
+          {% elif video.timestamps|length == 1 %}
+            <div class="timestamp">⏱ {{ video.timestamps[0] }} ~ (종료 시간 정보 없음)</div>
+          {% endif %}
+          <a class="download-btn" href="{{ url_for('timestamp.download_file', filename=video.filename) }}">다운로드</a>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% else %}
+      <div class="no-results">❌ 생성된 숏폼이 없습니다.</div>
+    {% endif %}
+  </div>
+</body>
+</html>
